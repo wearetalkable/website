@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Talkable</title>
+<meta name="description" content="Talkable is the company behind ACTVPASS and Clypps. Built for a generation that runs its life from its phone.">
+<meta property="og:title" content="Contact · Talkable">
+<meta property="og:description" content="Talkable is the company behind ACTVPASS and Clypps. Built for a generation that runs its life from its phone.">
+<meta name="theme-color" content="#F4F1EA">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@125,800&amp;family=Inter+Tight:wght@600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;display=swap">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#F4F1EA;color:#111111;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:hover{color:inherit}
+::selection{background:#2B44FF;color:#F4F1EA}
+a:focus-visible,button:focus-visible{outline:3px solid #111111;outline-offset:4px}
+.mono{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
+.tk{display:inline-flex;align-items:baseline;font-family:'Inter Tight',Inter,sans-serif;font-weight:800;letter-spacing:-.055em;line-height:1;white-space:nowrap}
+.tk-mark{width:.4259em;height:.6552em;margin-right:.1em;position:relative;top:.0546em;flex-shrink:0;fill:var(--red,#2B44FF);overflow:visible}
+.wm{position:relative;display:inline-block;padding-right:.36em;font-family:'Inter Tight',Inter,sans-serif;font-weight:600;line-height:1;letter-spacing:-.045em;white-space:nowrap}
+.dot{position:absolute;right:.03em;top:-.15em;width:.3em;height:.3em;border-radius:50%;background:var(--red,#2B44FF)}
+.tk-talk{position:relative}
+.tk-push{transform-box:fill-box;transform-origin:100% 50%;animation:tkPush 4.2s cubic-bezier(.3,.7,.2,1) infinite}
+@keyframes tkPush{0%,100%{transform:none}4%{transform:scale(1.12) translateX(-.012em)}10%{transform:none}}
+.tk-burst{position:absolute;left:.44em;top:.18em;width:.4em;height:.72em;border-radius:50%;border:.05em solid transparent;border-right-color:var(--red,#2B44FF);box-sizing:border-box;opacity:0;transform-origin:0 50%;animation:tkBurst 4.2s cubic-bezier(.2,.6,.3,1) infinite;pointer-events:none}
+.tk-burst.b2{animation-delay:.16s}
+@keyframes tkBurst{0%{opacity:0;transform:translateX(0) scale(.5)}3%{opacity:.85}24%{opacity:0;transform:translateX(1.8em) scale(1.9)}100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){.tk-push,.tk-burst{animation:none}}
+.ping::after{content:'';position:absolute;inset:0;border-radius:50%;background:inherit;animation:ping 2.6s cubic-bezier(0,0,.2,1) infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.55}80%,100%{transform:scale(2.6);opacity:0}}
+.site-nav{background:rgba(244,241,234,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #DDD7CC}
+.nl{transition:opacity .2s}
+.nl:hover{opacity:.6}
+.btn{transition:transform .25s ease,box-shadow .25s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(17,17,17,.2)}
+
+.step{animation:stepIn .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes stepIn{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+.bar{height:4px;border-radius:4px;background:#DDD7CC;transition:background-color .4s}
+.bar.is-on{background:#111111}
+
+.opt{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:20px;min-height:150px;padding:22px;border-radius:20px;border:1.5px solid #DDD7CC;background:#FFFFFF;color:#111111;text-align:left;font:inherit;cursor:pointer;transition:transform .25s ease,border-color .25s,background-color .25s,color .25s,box-shadow .25s}
+.opt:hover{transform:translateY(-3px);border-color:#111111;box-shadow:0 18px 40px rgba(17,17,17,.1)}
+.opt.is-on{background:#111111;color:#F4F1EA;border-color:#111111}
+.opt .odot{position:absolute;top:18px;right:18px;width:12px;height:12px;border-radius:50%;background:var(--red,#2B44FF);opacity:0;transform:scale(.4);transition:opacity .25s,transform .25s}
+.opt.is-on .odot{opacity:1;transform:none}
+.opt .osub{color:#5E5A54;transition:color .25s}
+.opt.is-on .osub{color:#CFC9BF}
+
+.field{display:flex;flex-direction:column;gap:8px}
+.field label{font-size:14px;font-weight:600}
+.in{width:100%;box-sizing:border-box;min-height:54px;padding:14px 16px;border-radius:14px;border:1.5px solid #CFC8BB;background:#FFFFFF;color:#111111;font:500 17px Inter,system-ui,sans-serif;outline:none;transition:border-color .2s,box-shadow .2s}
+.in::placeholder{color:#8A847A}
+.in:focus{border-color:#111111;box-shadow:0 0 0 3px rgba(17,17,17,.1)}
+.in.is-bad{border-color:#B3261E}
+textarea.in{min-height:110px;resize:vertical;line-height:1.5}
+.err{font-size:14px;font-weight:600;color:#B3261E}
+.send{display:inline-flex;align-items:center;gap:10px;min-height:56px;padding:0 28px;border:0;border-radius:999px;background:var(--red,#2B44FF);color:#FFFFFF;font:700 19px Inter,system-ui,sans-serif;cursor:pointer;transition:transform .25s ease,box-shadow .25s ease}
+.send:hover{transform:translateY(-2px);box-shadow:0 14px 34px color-mix(in srgb,var(--red,#2B44FF) 40%,transparent)}
+/* email compose window */
+.mail{border-radius:16px;overflow:hidden;background:#FFFFFF;border:1px solid #E2DDD2;box-shadow:0 30px 70px rgba(17,17,17,.14)}
+.mail-row{display:flex;align-items:baseline;gap:14px;padding:12px 18px;border-bottom:1px solid #EFEBE4;font-size:14px}
+.mail-row .k{flex:none;width:58px;color:#8A847A}
+.mail-ico{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:6px;color:#5E5A54}
+.mail-chip{display:inline-flex;align-items:center;gap:6px;padding:3px 10px 3px 4px;border-radius:999px;background:#F4F1EA;font-weight:500}
+.mail-chip .av{width:20px;height:20px;border-radius:50%;background:var(--red,#2B44FF);display:inline-flex;align-items:center;justify-content:center}
+.mail-chip .av svg{width:8px;height:12px;fill:#F4F1EA}
+.ghost{min-height:56px;padding:0 20px;border:0;background:transparent;color:#111111;font:600 16px Inter,system-ui,sans-serif;cursor:pointer}
+.ghost:hover{opacity:.6}
+.pv-line{transition:color .2s}
+@media (prefers-reduced-motion: reduce){.step{animation:none}.ping::after{display:none}}
+</style>
+</head>
+<body>
+<div id="dc-root"></div>
+<template id="dc-tpl">
+<div style="--red: {{accent}}; position: relative; width: 100%; background: #F4F1EA; color: #111111; font-family: Inter, system-ui, sans-serif">
+
+<nav aria-label="Main" class="site-nav" style="position: sticky; top: 0; z-index: 50">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px clamp(20px, 4vw, 48px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px">
+<a href="./" aria-label="Talkable home" style="display: inline-flex"><span class="tk" style="font-size: 26px"><svg class="tk-mark" viewBox="0 -10 78 120" aria-hidden="true"><path d="M0 30 L78 -10 L78 110 L0 70 Z"></path></svg><span>talkable</span></span></a>
+<a href="./" class="nl" style="display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 6px; font-size: 15px; font-weight: 600"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"></path><path d="M11 18l-6-6 6-6"></path></svg>Back to home</a>
+</div>
+</nav>
+
+<main style="padding: clamp(48px, 6vw, 88px) clamp(20px, 4vw, 48px) clamp(72px, 8vw, 112px)">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 48px clamp(40px, 6vw, 88px)">
+
+<div style="flex: 1.25 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 36px">
+<div style="display: flex; flex-direction: column; gap: 16px">
+<h1 aria-label="Let’s talk." style="margin: 0; font-size: clamp(64px, 9vw, 128px)"><span class="tk tk-talk" aria-hidden="true"><svg class="tk-mark tk-push" viewBox="0 -10 78 120"><path d="M0 30 L78 -10 L78 110 L0 70 Z"></path></svg><span>Let’s talk</span><span class="tk-burst"></span><span class="tk-burst b2"></span></span></h1>
+<p style="margin: 0; font-size: 19px; line-height: 1.5; color: #3B3833">Two quick steps. Under a minute.</p>
+</div>
+
+<sc-if value="{{notSent}}" hint-placeholder-val="{{true}}">
+<div style="display: flex; flex-direction: column; gap: 10px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><span class="{{bar1}}"></span><span class="{{bar2}}"></span></div>
+<span class="mono" style="font-size: 12px; color: #5E5A54">Step {{stepNum}} of 2</span>
+</div>
+</sc-if>
+
+<sc-if value="{{onStep1}}" hint-placeholder-val="{{true}}">
+<div class="step" style="display: flex; flex-direction: column; gap: 20px">
+<h2 id="q1" style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: clamp(30px, 3.2vw, 42px); line-height: 1.05; letter-spacing: -0.035em">What do you want to grow?</h2>
+<div role="group" aria-labelledby="q1" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px">
+<sc-for list="{{goals}}" as="g" hint-placeholder-count="4">
+<button type="button" class="{{g.cls}}" aria-pressed="{{g.pressed}}" onClick="{{g.pick}}">
+<span class="odot" aria-hidden="true"></span>
+<span style="font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: 24px; line-height: 1.1; letter-spacing: -0.02em">{{g.title}}</span>
+<span class="osub" style="font-size: 15px; line-height: 1.45">{{g.sub}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{onStep2}}" hint-placeholder-val="{{false}}">
+<div class="step" style="display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: clamp(30px, 3.2vw, 42px); line-height: 1.05; letter-spacing: -0.035em">Where can we reach you?</h2>
+<span style="font-size: 15px; color: #5E5A54">You picked: <strong style="color: #111111">{{goalTitle}}</strong></span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div class="field"><label for="c-name">Your name</label><input id="c-name" class="{{nameCls}}" type="text" autocomplete="name" placeholder="Nour Hassan" value="{{name}}" onChange="{{onName}}"></div>
+<div class="field"><label for="c-co">Company <span style="font-weight: 500; color: #5E5A54">(optional)</span></label><input id="c-co" class="in" type="text" autocomplete="organization" placeholder="Your company" value="{{company}}" onChange="{{onCompany}}"></div>
+</div>
+<div class="field"><label for="c-mail">Email</label><input id="c-mail" class="{{emailCls}}" type="email" autocomplete="email" placeholder="you@company.com" value="{{email}}" onChange="{{onEmail}}"></div>
+<div class="field"><label for="c-msg">Anything we should know? <span style="font-weight: 500; color: #5E5A54">(optional)</span></label><textarea id="c-msg" class="in" placeholder="A line or two is enough" value="{{msg}}" onChange="{{onMsg}}"></textarea></div>
+<sc-if value="{{err}}" hint-placeholder-val="{{false}}"><p role="alert" class="err" style="margin: 0">Add your name and a valid email so we can reply.</p></sc-if>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<sc-if value="{{ready}}" hint-placeholder-val="{{false}}"><a class="send" href="{{mailto}}" onClick="{{markSent}}">Send message<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></a></sc-if>
+<sc-if value="{{notReady}}" hint-placeholder-val="{{true}}"><button type="button" class="send" onClick="{{showErr}}">Send message<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg></button></sc-if>
+<button type="button" class="ghost" onClick="{{back}}">Back</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
+<div class="step" role="status" style="display: flex; flex-direction: column; gap: 18px; padding: 32px; border-radius: 24px; background: #FFFFFF; border: 1.5px solid #DDD7CC">
+<span style="width: 52px; height: 52px; border-radius: 50%; background: #111111; color: #F4F1EA; display: flex; align-items: center; justify-content: center"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span>
+<h2 style="margin: 0; font-family: 'Inter Tight', Inter, sans-serif; font-weight: 600; font-size: 36px; line-height: 1.05; letter-spacing: -0.035em">Your message is ready, {{firstName}}.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.6; color: #3B3833">Your email app opened with everything filled in. Press send and it reaches us. If it didn’t open, write to <a href="mailto:operations@wearetalkable.com" style="font-weight: 600; border-bottom: 1.5px solid #C9C2B6">operations@wearetalkable.com</a>.</p>
+<button type="button" class="ghost" onClick="{{reset}}" style="align-self: flex-start; padding: 0">Start again</button>
+</div>
+</sc-if>
+</div>
+
+<aside aria-label="Message preview" style="flex: 0.75 1 360px; min-width: 0; position: sticky; top: 110px">
+<div class="mail">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; background: {{accent}}; color: #FFFFFF">
+<span style="font-size: 14px; font-weight: 600">New message</span>
+<span aria-hidden="true" style="display: inline-flex; gap: 14px; align-items: center">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"></path></svg>
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"></rect></svg>
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</span>
+</div>
+<div aria-hidden="true" style="display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid #EFEBE4">
+<span style="display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 16px; border-radius: 8px; background: {{accent}}; color: #FFFFFF; font-size: 14px; font-weight: 700"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"></path><path d="M22 2l-7 20-4-9-9-4 20-7z"></path></svg>Send</span>
+<span style="flex: 1"></span>
+<span class="mail-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"></path></svg></span>
+<span class="mail-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></svg></span>
+</div>
+<div class="mail-row"><span class="k">From</span><span style="{{fromStyle}}">{{fromPv}}</span></div>
+<div class="mail-row"><span class="k">To</span><span class="mail-chip"><span class="av"><svg viewBox="0 -10 78 120" aria-hidden="true"><path d="M0 30 L78 -10 L78 110 L0 70 Z"></path></svg></span>operations@wearetalkable.com</span></div>
+<div class="mail-row"><span class="k">Subject</span><span style="font-weight: 600">{{subject}}</span></div>
+<div aria-hidden="true" style="display: flex; gap: 4px; padding: 8px 14px; border-bottom: 1px solid #EFEBE4; color: #5E5A54; font-size: 14px">
+<span class="mail-ico" style="font-weight: 800">B</span><span class="mail-ico" style="font-style: italic; font-family: Georgia, serif">I</span><span class="mail-ico" style="text-decoration: underline">U</span>
+<span class="mail-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11"></path><circle cx="4" cy="6" r="1"></circle><circle cx="4" cy="12" r="1"></circle><circle cx="4" cy="18" r="1"></circle></svg></span>
+<span class="mail-ico"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"></path><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"></path></svg></span>
+</div>
+<div style="padding: 20px 18px 26px; display: flex; flex-direction: column; gap: 12px; font-size: 16px; line-height: 1.55; color: #111111; min-height: 220px">
+<span>Hi Talkable,</span>
+<span>I’m <span style="{{nameStyle}}">{{namePv}}</span><span>{{companyPv}}</span>.</span>
+<span>I want to <span style="{{goalStyle}}">{{goalPv}}</span>.</span>
+<sc-if value="{{hasMsg}}" hint-placeholder-val="{{false}}"><span style="white-space: pre-line">{{msg}}</span></sc-if>
+<span>Reach me at <span style="{{emailStyle}}">{{emailPv}}</span>.</span>
+</div>
+</div>
+<p style="margin: 16px 4px 0; font-size: 14px; line-height: 1.5; color: #5E5A54">Prefer email? Write to <a href="mailto:operations@wearetalkable.com" style="font-weight: 600; color: #111111; border-bottom: 1.5px solid #C9C2B6">operations@wearetalkable.com</a></p>
+</aside>
+
+</div>
+</main>
+
+<footer style="border-top: 1px solid #DDD7CC; padding: 32px clamp(20px, 4vw, 48px)">
+<div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<span style="font-size: 14px; color: #5E5A54">© 2026 [Talkable legal name]. Registered in Egypt.</span>
+<nav aria-label="Legal" style="display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; font-weight: 600">
+<a href="privacy" class="nl" style="padding: 10px 0">Privacy Policy</a>
+<a href="terms" class="nl" style="padding: 10px 0">Terms of Service</a>
+<a href="data-deletion" class="nl" style="padding: 10px 0">Data Deletion</a>
+</nav>
+</div>
+</footer>
+
+</div>
+</template>
+<script src="dc-lite.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.blank = { step: 1, goal: -1, name: '', company: '', email: '', msg: '', err: false, sent: false };
+    this.state = Object.assign({}, this.blank);
+    this.field = (key) => (e) => {
+      const next = { err: false };
+      next[key] = e && e.target ? e.target.value : '';
+      this.setState(next);
+    };
+    this.onName = this.field('name');
+    this.onCompany = this.field('company');
+    this.onEmail = this.field('email');
+    this.onMsg = this.field('msg');
+    this.back = () => this.setState({ step: 1, err: false });
+    this.showErr = () => this.setState({ err: true });
+    this.markSent = () => this.setState({ sent: true });
+    this.reset = () => this.setState(Object.assign({}, this.blank));
+  }
+  renderVals() {
+    const s = this.state;
+    const G = [
+      { title: 'My brand', sub: 'Get seen through creators on Clypps.', line: 'grow my brand', subj: 'Grow my brand' },
+      { title: 'My fitness studio', sub: 'Fill classes with ACTVPASS members.', line: 'grow my fitness studio', subj: 'Grow my studio' },
+      { title: 'A partnership', sub: 'Investors, partners and press.', line: 'talk about a partnership', subj: 'Partnership' },
+      { title: 'Something else', sub: 'Tell us in your own words.', line: 'talk', subj: 'Hello Talkable' }
+    ];
+    const name = (s.name || '').trim();
+    const company = (s.company || '').trim();
+    const email = (s.email || '').trim();
+    const msg = (s.msg || '').trim();
+    const okEmail = /.+@.+\..+/.test(email);
+    const ready = name.length > 0 && okEmail;
+    const g = s.goal >= 0 ? G[s.goal] : null;
+    const subject = (g ? g.subj : 'New message') + (company ? ' — ' + company : '');
+    const body = ['Hi Talkable,', '', 'I’m ' + name + (company ? ' from ' + company : '') + '.', 'I want to ' + (g ? g.line : 'talk') + '.', msg, '', 'Reach me at ' + email + '.'].join('\n');
+    const muted = 'color: #8A847A';
+    return {
+      accent: this.props.accent ?? '#2B44FF',
+      notSent: !s.sent,
+      sent: s.sent,
+      onStep1: !s.sent && s.step === 1,
+      onStep2: !s.sent && s.step === 2,
+      stepNum: String(s.step),
+      bar1: 'bar is-on',
+      bar2: s.step === 2 ? 'bar is-on' : 'bar',
+      goals: G.map((x, i) => ({
+        title: x.title, sub: x.sub,
+        cls: s.goal === i ? 'opt is-on' : 'opt',
+        pressed: s.goal === i ? 'true' : 'false',
+        pick: () => this.setState({ goal: i, step: 2, err: false })
+      })),
+      goalTitle: g ? g.title : '',
+      name: s.name, company: s.company, email: s.email, msg: s.msg,
+      onName: this.onName, onCompany: this.onCompany, onEmail: this.onEmail, onMsg: this.onMsg,
+      nameCls: s.err && !name ? 'in is-bad' : 'in',
+      emailCls: s.err && !okEmail ? 'in is-bad' : 'in',
+      err: s.err && !ready,
+      ready: ready,
+      notReady: !ready,
+      mailto: 'mailto:operations@wearetalkable.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body),
+      markSent: this.markSent,
+      showErr: this.showErr,
+      back: this.back,
+      reset: this.reset,
+      firstName: name.split(' ')[0] || 'there',
+      subject: subject,
+      namePv: name || 'your name',
+      nameStyle: name ? '' : muted,
+      companyPv: company ? ' from ' + company : '',
+      goalPv: g ? g.line : 'pick an option',
+      goalStyle: g ? '' : muted,
+      emailPv: email || 'your email',
+      emailStyle: email ? '' : muted,
+      fromPv: name ? (name + (email ? ' <' + email + '>' : '')) : 'you',
+      fromStyle: name ? '' : muted,
+      hasMsg: msg.length > 0
+    };
+  }
+}
+dcBoot(Component, {"accent": "#2B44FF"});
+</script>
+</body>
+</html>
